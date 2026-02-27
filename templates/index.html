@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Coffee & Wifi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <h5 class="p-3 border-bottom fw-semibold">Work-Friendly Cafes</h5>
+  <table class="table table-light table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Location</th>
+        <th><i class="fa fa-map"></i> Map</th>
+        <th><i class="fa fa-camera"></i> Image</th>
+        <th><i class="fa fa-mobile"></i> Calls</th>
+        <th><i class="fa fa-male"></i> Restrooms</th>
+        <th>Seats</th>
+        <th><i class="fa fa-coffee"></i> Price</th>
+        <th><i class="fa fa-wifi"></i> Wifi</th>
+        <th><i class="fa fa-plug"></i> Sockets</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cafe in cafes %}
+      <tr>
+        <td><a href="{{ url_for('cafe_detail', id=cafe.id) }}">{{ cafe.name }}</a></td>
+        <td>{{ cafe.location }}</td>
+        <td><a href="{{ cafe.map_url }}">Map Link</a></td>
+        <td>
+          {% if cafe.img_url %}
+            <img src="{{ cafe.img_url }}" width="200">
+          {% else %}
+            No image
+          {% endif %}
+        </td>
+        <td>{{ cafe.can_take_calls }}</td>
+        <td>{{ cafe.has_toilet }}</td>
+        <td>{{ cafe.seats }}</td>
+        <td>{{ cafe.coffee_price }}</td>
+        <td>{{ cafe.has_wifi }}</td>
+        <td>{{ cafe.has_sockets }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

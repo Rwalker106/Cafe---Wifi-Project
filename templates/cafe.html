@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{cafe.name}}{% endblock %}
+
+{% block content %}
+<div class ="contianer my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">{{cafe.name}}</h2>
+            {% if cafe.img_url %}
+            <img src="{{ cafe.img_url }}" class="img-fluid rounded mb-4">
+            {% endif %}
+            <ul class="list-group">
+                <li class="list-group-item"><i class="fa fa-map-marker"></i> {{ cafe.location }}</li>
+                <li class="list-group-item"><i class="fa fa-coffee"></i> {{ cafe.coffee_price }}</li>
+                <li class="list-group-item"><i class="fa fa-wifi"></i> Wifi: {{ cafe.has_wifi }}</li>
+                <li class="list-group-item"><i class="fa fa-plug"></i> Sockets: {{ cafe.has_sockets }}</li>
+                <li class="list-group-item"><i class="fa fa-male"></i> Restrooms: {{ cafe.has_toilet }}</li>
+                <li class="list-group-item"><i class="fa fa-mobile"></i> Calls: {{ cafe.can_take_calls }}</li>
+                <li class="list-group-item">Seats: {{ cafe.seats }}</li>
+            </ul>
+            <a href="{{ cafe.map_url }}" class="btn btn-primary mt-4">View on Map</a>
+            <form action="{{ url_for('remove_cafe', id=cafe.id) }}" method="POST" class="d-inline">
+                <button type="submit" class="btn btn-danger mt-4">Delete</button>
+            </form>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary mt-4">Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
